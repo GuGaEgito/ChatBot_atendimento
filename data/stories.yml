@@ -1,0 +1,61 @@
+version: "3.1"
+
+stories:
+  - story: saudacao e despedida
+    steps:
+      - intent: cumprimentar
+      - action: utter_cumprimentar
+      - intent: despedir
+      - action: utter_despedir
+
+  - story: relatar problema com solucao
+    steps:
+      - intent: cumprimentar
+      - action: utter_cumprimentar
+      - intent: relatar_problema
+        entities:
+          - problema: "acesso minha conta"
+      - action: action_fornecer_suporte
+      - intent: despedir
+      - action: utter_despedir
+
+  - story: solicitar atendente humano direto
+    steps:
+      - intent: cumprimentar
+      - action: utter_cumprimentar
+      - intent: falar_com_atendente
+      - action: utter_encaminhar_atendente
+
+  - story: problema complexo encaminha para atendente aceita
+    steps:
+      - intent: relatar_problema
+        entities:
+          - problema: "cobrança indevida"
+      - action: action_fornecer_suporte
+      - intent: confirmar
+      - action: utter_encaminhar_atendente
+
+  - story: problema complexo encaminha para atendente recusa
+    steps:
+      - intent: relatar_problema
+        entities:
+          - problema: "cobrança errada"
+      - action: action_fornecer_suporte
+      - intent: negar
+      - action: utter_ok_sem_atendente
+
+  - story: consultar planos disponiveis
+    steps:
+      - intent: cumprimentar
+      - action: utter_cumprimentar
+      - intent: solicitar_planos
+      - action: utter_solicitar_planos
+      - intent: despedir
+      - action: utter_despedir
+
+  - story: problema com aplicativo
+    steps:
+      - intent: relatar_problema
+        entities:
+          - problema: "app não funciona"
+      - action: action_fornecer_suporte

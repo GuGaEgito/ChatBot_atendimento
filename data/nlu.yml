@@ -1,0 +1,135 @@
+version: "3.1"
+
+nlu:
+  # ─────────────────────────────────────────────
+  # Intent: cumprimentar
+  # ─────────────────────────────────────────────
+  - intent: cumprimentar
+    examples: |
+      - oi
+      - olá
+      - boa tarde
+      - bom dia
+      - boa noite
+      - hey
+      - oi tudo bem?
+      - olá, preciso de ajuda
+      - oi, pode me ajudar?
+      - e aí
+      - salve
+
+  # ─────────────────────────────────────────────
+  # Intent: despedir
+  # ─────────────────────────────────────────────
+  - intent: despedir
+    examples: |
+      - tchau
+      - até logo
+      - obrigado
+      - obrigada
+      - valeu
+      - até mais
+      - obrigado pela ajuda
+      - foi isso mesmo, tchau
+      - pode encerrar
+      - encerrar atendimento
+
+  # ─────────────────────────────────────────────
+  # Intent: relatar_problema
+  # ─────────────────────────────────────────────
+  - intent: relatar_problema
+    examples: |
+      - não consigo [acessar minha conta](problema)
+      - estou com [problema de login](problema)
+      - esqueci minha [senha](problema)
+      - não lembro a [senha da conta](problema)
+      - minha [conta foi bloqueada](problema)
+      - não consigo [entrar na plataforma](problema)
+      - o [aplicativo não abre](problema)
+      - o [app está travando](problema)
+      - o [aplicativo trava](problema)
+      - o [app não funciona](problema)
+      - meu [aplicativo está com erro](problema)
+      - o [app fecha sozinho](problema)
+      - [músicas não carregam](problema)
+      - [não reproduz as músicas](problema)
+      - o [áudio está ruim](problema)
+      - [qualidade do som está baixa](problema)
+      - as [músicas travam](problema)
+      - não consigo [baixar músicas](problema)
+      - não [funciona o modo offline](problema)
+      - quero [cancelar minha assinatura](problema)
+      - quero [mudar meu plano](problema)
+      - preciso [cancelar o plano](problema)
+      - fui [cobrado indevidamente](problema)
+      - recebi uma [cobrança errada](problema)
+      - o [pagamento não foi processado](problema)
+      - [problema com o pagamento](problema)
+      - meu [cartão foi recusado](problema)
+      - tenho um problema
+      - preciso de ajuda
+      - está dando erro
+      - não está funcionando
+
+  # ─────────────────────────────────────────────
+  # Intent: solicitar_planos
+  # ─────────────────────────────────────────────
+  - intent: solicitar_planos
+    examples: |
+      - quero conhecer os planos
+      - quais são os planos disponíveis?
+      - quanto custa a assinatura?
+      - qual é o preço?
+      - tem plano família?
+      - tem desconto para estudante?
+      - quero ver os preços
+      - quais planos vocês oferecem?
+      - me fala sobre os planos
+      - informações sobre assinatura
+      - como funciona o plano premium?
+
+  # ─────────────────────────────────────────────
+  # Intent: falar_com_atendente
+  # ─────────────────────────────────────────────
+  - intent: falar_com_atendente
+    examples: |
+      - quero falar com um atendente
+      - preciso de um atendente humano
+      - me transfere para um humano
+      - quero suporte humano
+      - falar com pessoa real
+      - quero falar com alguém
+      - preciso de ajuda de um especialista
+      - me conecta com um atendente
+      - atendente humano por favor
+      - transferir para atendente
+
+  # ─────────────────────────────────────────────
+  # Intent: confirmar
+  # ─────────────────────────────────────────────
+  - intent: confirmar
+    examples: |
+      - sim
+      - yes
+      - claro
+      - pode ser
+      - com certeza
+      - isso
+      - correto
+      - quero sim
+      - ok
+      - confirmo
+
+  # ─────────────────────────────────────────────
+  # Intent: negar
+  # ─────────────────────────────────────────────
+  - intent: negar
+    examples: |
+      - não
+      - no
+      - não precisa
+      - não quero
+      - não, obrigado
+      - agora não
+      - deixa pra lá
+      - não é necessário

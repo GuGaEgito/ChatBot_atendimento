@@ -1,0 +1,32 @@
+version: "3.1"
+
+rules:
+  # Regra: responder saudação sempre
+  - rule: responder cumprimento
+    steps:
+      - intent: cumprimentar
+      - action: utter_cumprimentar
+
+  # Regra: responder despedida sempre
+  - rule: responder despedida
+    steps:
+      - intent: despedir
+      - action: utter_despedir
+
+  # Regra: solicitar planos
+  - rule: mostrar planos
+    steps:
+      - intent: solicitar_planos
+      - action: utter_solicitar_planos
+
+  # Regra: encaminhar para atendente quando solicitado
+  - rule: encaminhar atendente humano
+    steps:
+      - intent: falar_com_atendente
+      - action: utter_encaminhar_atendente
+
+  # Regra: fornecer suporte quando problema é relatado
+  - rule: fornecer suporte para problema relatado
+    steps:
+      - intent: relatar_problema
+      - action: action_fornecer_suporte

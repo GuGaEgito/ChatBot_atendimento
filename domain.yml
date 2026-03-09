@@ -1,0 +1,106 @@
+version: "3.1"
+
+intents:
+  - cumprimentar
+  - despedir
+  - relatar_problema
+  - solicitar_planos
+  - falar_com_atendente
+  - confirmar
+  - negar
+
+entities:
+  - problema
+
+slots:
+  problema:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: problema
+
+responses:
+  utter_cumprimentar:
+    - text: |
+        Olá! 👋 Bem-vindo ao suporte da **Som na Nuvem**!
+        Sou o assistente virtual e estou aqui para ajudar.
+        
+        Como posso te ajudar hoje?
+        - 🔐 Problemas de acesso à conta
+        - 📱 Aplicativo com falhas
+        - 💳 Dúvidas sobre planos
+        - 🎵 Qualidade de áudio
+        - 👤 Falar com um atendente humano
+
+  utter_despedir:
+    - text: |
+        Foi um prazer te ajudar! 🎵
+        Se precisar de mais alguma coisa, é só chamar.
+        Aproveite a música na Som na Nuvem! 👋
+
+  utter_perguntar_problema:
+    - text: |
+        Entendi que você está com um problema! 
+        Pode me descrever melhor o que está acontecendo?
+
+  utter_encaminhar_atendente:
+    - text: |
+        👤 **Encaminhando para um atendente humano...**
+        
+        Aguarde um momento, vou conectar você com um dos nossos especialistas.
+        ⏱️ Tempo médio de espera: **5 minutos**
+        
+        Número do seu protocolo: **#SNC{random_number}**
+        
+        Enquanto aguarda, você pode também:
+        📧 Enviar e-mail para: suporte@somnaNuvem.com.br
+        📞 Ligar para: 0800 123 4567
+
+  utter_problema_nao_identificado:
+    - text: |
+        Hmm, não consegui identificar exatamente o problema. 🤔
+        
+        Pode tentar descrever de outra forma? Por exemplo:
+        - "Não consigo fazer login"
+        - "Quero cancelar meu plano"
+        - "O app trava no celular"
+
+  utter_confirmar_encaminhamento:
+    - text: |
+        Deseja que eu te encaminhe para um atendente humano? (sim/não)
+
+  utter_ok_sem_atendente:
+    - text: |
+        Tudo bem! 😊 Se precisar de mais ajuda, é só chamar.
+        Há mais alguma coisa que posso fazer por você?
+
+  utter_solicitar_planos:
+    - text: |
+        🎵 **Planos disponíveis na Som na Nuvem:**
+
+        | Plano        | Preço/mês | Benefícios                              |
+        |--------------|-----------|------------------------------------------|
+        | **Free**     | Grátis    | Anúncios, qualidade básica, 1 dispositivo|
+        | **Individual**| R$ 19,90 | Sem anúncios, HD, 1 dispositivo offline  |
+        | **Família**  | R$ 29,90  | Até 6 contas, sem anúncios, offline      |
+        | **Estudante**| R$ 9,90   | Benefícios do Individual com 50% off     |
+
+        Para mudar seu plano, acesse:
+        🔗 somnaNuvem.com.br/meu-plano
+        
+        Precisa de mais alguma informação?
+
+actions:
+  - action_fornecer_suporte
+  - utter_cumprimentar
+  - utter_despedir
+  - utter_perguntar_problema
+  - utter_encaminhar_atendente
+  - utter_problema_nao_identificado
+  - utter_confirmar_encaminhamento
+  - utter_ok_sem_atendente
+  - utter_solicitar_planos
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,5 @@
+# endpoints.yml
+# Define os endpoints do servidor de ações customizadas
+
+action_endpoint:
+  url: "http://localhost:5055/webhook"
